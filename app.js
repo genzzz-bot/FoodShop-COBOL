@@ -1,7 +1,8 @@
 const previewProducts = [
-  { id: 'espresso-machine', name: 'Espresso machine', priceCents: 18500, stock: 8, image: 'https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=300&q=80', description: 'A little ritual, made at home.' },
-  { id: 'ceramic-mug', name: 'Ceramic mug', priceCents: 1250, stock: 12, image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=300&q=80', description: 'Hand-finished stoneware.' },
-  { id: 'coffee-beans', name: 'Coffee beans', priceCents: 1600, stock: 20, image: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=300&q=80', description: 'A bright, balanced house roast.' },
+  { id: 'sisig', name: 'Sisig', priceCents: 18000, stock: 15, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Philippine%20Sisig.jpg?width=400', description: 'Sizzling pork, calamansi, and a kick of chili.' },
+  { id: 'fried-chicken', name: 'Fried Chicken', priceCents: 15000, stock: 20, image: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=300&q=80', description: 'Crispy on the outside, juicy on the inside.' },
+  { id: 'fries', name: 'Fries', priceCents: 8000, stock: 25, image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=400&q=80', description: 'Golden, salty, and always a good side.' },
+  { id: 'ice-cream', name: 'Ice Cream', priceCents: 6000, stock: 30, image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=300&q=80', description: 'A cool, sweet way to end the meal.' },
 ];
 
 let products = previewProducts.map((product) => ({ ...product }));
@@ -21,7 +22,7 @@ const previewNotice = document.querySelector('#preview-notice');
 const receipt = document.querySelector('#receipt');
 
 function formatMoney(cents) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(cents / 100);
+  return new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' }).format(cents / 100);
 }
 
 function renderProducts() {
@@ -113,7 +114,7 @@ function renderBasket() {
       return row;
     }));
   }
-  placeOrderButton.disabled = !backendReady || ordering || entries.length === 0;
+  placeOrderButton.disabled =  !backendReady || ordering || entries.length === 0;
   resetStockButton.disabled = !backendReady || ordering;
 }
 
